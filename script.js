@@ -62,6 +62,9 @@ const setMenu = o => { nav.classList.toggle("open", o); btn.setAttribute("aria-e
 btn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
 $$("nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+addEventListener("resize", () => {
+  if (window.innerWidth > 900) setMenu(false);
+});
 
 /* header e reveal */
 const hd = $("header");
