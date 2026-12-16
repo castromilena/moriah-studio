@@ -1,38 +1,17 @@
 /* ============ CONFIGURAÇÃO (edite aqui) ============ */
 const CONFIG = {
-  whatsapp: "55DDDNUMERO",              // substitua pelo número oficial: 55 + DDD + número, só dígitos
   instagram: "https://www.instagram.com/moriah.estudio?bqrl=ejF0bWVudWNheTk3&utm_source=qr",
+  instagramDirect: "https://ig.me/m/moriah.estudio",
   email: "contatomoriahestudio@gmail.com",
-  messages: {
-    header:  "Olá, quero falar com o Moriah.",
-    hero:    "Olá, quero conversar sobre meu projeto.",
-    service: "Olá, tenho interesse em {servico}.",
-    contact: "Olá, quero conversar sobre um projeto.",
-    footer:  "Olá, quero falar com o Moriah.",
-    float:   "Olá, quero conversar sobre um projeto."
-  }
 };
 const SERVICES = [
   {n:"Estratégia & Posicionamento", s:"s-pink", d:"Analisamos o negócio e definimos posicionamento e prioridades de comunicação.", b:"Direção clara para a marca e suas próximas ações."},
-  {n:"Marca & Comunicação", s:"s-green", d:"Desenvolvemos identidade, linguagem e materiais de comunicação para cada marca.", b:"Aplicações alinhadas aos objetivos do projeto."},
-  {n:"Conteúdo & Audiovisual", s:"s-blue", d:"Produzimos fotografia, vídeos e conteúdo para diferentes formatos e canais.", b:"Planejamento e produção alinhados ao projeto."},
+  {n:"Conteúdo & Audiovisual", s:"s-blue", d:"Produzimos ensaios editoriais, coberturas de eventos com storymaker e filmaker, além de fotografia e vídeos para diferentes formatos e canais.", b:"Planejamento, captação e produção alinhados ao projeto."},
   {n:"Digital & Experiências", s:"s-yellow", d:"Criamos sites e landing pages para apresentar produtos, serviços e projetos.", b:"Conteúdo, design e estrutura organizados para cada objetivo."},
+  {n:"Tráfego Pago", s:"s-green s-arch", d:"Planejamos e gerenciamos campanhas pagas para fortalecer alcance, visibilidade e geração de oportunidades.", b:"Estratégia de mídia, acompanhamento e otimização das campanhas."},
   {n:"Projetos & Produções", s:"s-pink s-arch", d:"Planejamos e realizamos projetos especiais, coberturas e outras produções.", b:"Escopo e formato definidos conforme cada produção."}
 ];
-/* Para adicionar projetos: preencha title, text e img (URL ou caminho da imagem). */
-const PROJECTS = [
-  {title:"Calendário de Reels", text:"Planejamento mensal de gravações e captação.", img:"assets/vitalis-calendario-outubro.jpg", href:""},
-  {title:"Conteúdo visual", text:"Produção de artes para comunicação e redes sociais.", img:"assets/moriah-conteudo-social.jpg", href:""},
-  {title:"Landing Page Profissional", text:"Landing page para apresentar serviços e captar contatos.", video:"assets/projeto-moriah-loop.webm", fallbackVideo:"assets/projeto-moriah-loop.mp4", poster:"assets/projeto-moriah-poster.jpg", href:""},
-  {title:"Fale com o Moriah", text:"Conte sobre o seu próximo projeto.", img:"", href:"#contato"}
-];
 /* ================================================== */
-
-const wa = (key, extra) => {
-  let m = CONFIG.messages[key] || CONFIG.messages.hero;
-  if (extra) m = m.replace("{servico}", extra);
-  return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(m);
-};
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 
@@ -64,37 +43,13 @@ $("#svc").innerHTML = SERVICES.map(v => `
   <summary><span class="shape ${v.s}"></span><span>${v.n}</span><span class="plus" aria-hidden="true"></span></summary>
   <div class="det"><span></span>
     <p>${v.d}</p>
-    <div><strong>Entregas relacionadas</strong><p>${v.b}</p><p style="margin-top:14px"><a class="btn ink wa" style="padding:10px 20px;font-size:.9rem" data-msg="service" data-extra="${v.n.toLowerCase()}" href="#">Fale sobre este serviço</a></p></div>
+    <div><strong>Entregas relacionadas</strong><p>${v.b}</p><p style="margin-top:14px"><a class="btn ink ig" style="padding:10px 20px;font-size:.9rem" href="#">Fale sobre este serviço</a></p></div>
   </div>
 </details>`).join("");
 
-/* portfólio */
-$("#projects").innerHTML = PROJECTS.map(p => {
-  const tag = p.href ? "a" : "div";
-  const href = p.href ? ` href="${p.href}"` : "";
-  const media = p.video
-    ? `<video poster="${p.poster}" muted loop playsinline preload="metadata" aria-hidden="true"><source src="${p.video}" type="video/webm"><source src="${p.fallbackVideo}" type="video/mp4"></video>`
-    : p.img ? `<img src="${p.img}" alt="${p.title}" loading="lazy">` : `<span class="blob"></span>`;
-  const copy = p.title || p.text
-    ? `<div>${p.title ? `<h3>${p.title}</h3>` : ""}${p.text ? `<p>${p.text}</p>` : ""}</div>`
-    : "";
-  return `<${tag} class="proj rv${p.video ? " has-video" : ""}"${href}>${media}${copy}</${tag}>`;
-}).join("");
-
-const projectVideos = $$("#projects video");
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  projectVideos.forEach(video => {
-    video.addEventListener("error", () => console.error("Não foi possível carregar o vídeo do projeto.", video.error));
-    video.play().catch(error => {
-      if (error.name !== "AbortError") console.error("Não foi possível iniciar o vídeo do projeto.", error);
-    });
-  });
-}
-
 /* links configuráveis */
-$$(".wa").forEach(a => {
-  if (a.dataset.msg === "header") { a.addEventListener("click", () => {}); a.href = "#contato"; return; }
-  a.href = wa(a.dataset.msg, a.dataset.extra);
+$$(".ig").forEach(a => {
+  a.href = CONFIG.instagramDirect;
   a.target = "_blank"; a.rel = "noopener noreferrer";
 });
 $("#igLink").href = CONFIG.instagram; $("#igFoot").href = CONFIG.instagram;
